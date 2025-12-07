@@ -79,30 +79,27 @@ export default function useFirebaseAuthentication(): AuthContextType {
   // --------------------------------------
   // Helper: Create user role document in Firestore
   // --------------------------------------
-  const createUserRoleDocument = useCallback(
-    async (user: User) => {
-      try {
-        const userDocRef = doc(db, "users", user.uid);
-        const userDocSnap = await getDoc(userDocRef);
+  const createUserRoleDocument = useCallback(async (user: User) => {
+    try {
+      const userDocRef = doc(db, "users", user.uid);
+      const userDocSnap = await getDoc(userDocRef);
 
-        if (!userDocSnap.exists()) {
-          // Create new user document with default "user" role
-          await setDoc(userDocRef, {
-            email: user.email,
-            displayName: user.displayName || "User",
-            photoURL: user.photoURL || "",
-            role: "user", // Default role
-            createdAt: serverTimestamp(),
-            status: "active",
-          });
-          console.log("[AUTH] User role document created");
-        }
-      } catch (error) {
-        console.error("[AUTH] Error creating user role document:", error);
+      if (!userDocSnap.exists()) {
+        // Create new user document with default "user" role
+        await setDoc(userDocRef, {
+          email: user.email,
+          displayName: user.displayName || "User",
+          photoURL: user.photoURL || "",
+          role: "user", // Default role
+          createdAt: serverTimestamp(),
+          status: "active",
+        });
+        console.log("[AUTH] User role document created");
       }
-    },
-    []
-  );
+    } catch (error) {
+      console.error("[AUTH] Error creating user role document:", error);
+    }
+  }, []);
 
   // --------------------------------------
   // Sign Up
@@ -125,7 +122,7 @@ export default function useFirebaseAuthentication(): AuthContextType {
         } else {
           console.log("[AUTH] Signup successful.");
         }
-        
+
         // Create user role document
         await createUserRoleDocument(user);
       } catch (error) {
@@ -144,12 +141,16 @@ export default function useFirebaseAuthentication(): AuthContextType {
     async (email: string, password: string) => {
       setIsLoadingCurrentUser(true);
       try {
-        const result = await signInWithEmailAndPassword(firebaseAuth, email, password);
+        const result = await signInWithEmailAndPassword(
+          firebaseAuth,
+          email,
+          password
+        );
         const user = result.user;
-        
+
         // Create or verify user role document
         await createUserRoleDocument(user);
-        
+
         console.log("[AUTH] Sign-in successful.");
       } catch (error) {
         console.error("[AUTH] Sign-in error:", error);
@@ -169,10 +170,10 @@ export default function useFirebaseAuthentication(): AuthContextType {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(firebaseAuth, provider);
       const user = result.user;
-      
+
       // Create or verify user role document
       await createUserRoleDocument(user);
-      
+
       console.log("[AUTH] Google sign-in successful.");
     } catch (error) {
       console.error("[AUTH] Google sign-in error:", error);
