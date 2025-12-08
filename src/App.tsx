@@ -13,7 +13,7 @@ import UserDashboard from "./pages/UserDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import DeliveryDashboard from "./pages/DeliveryDashboard";
 import OrdersHistory from "./components/OrdersHistory";
-import Footer from "./components/Footer";
+import Footer from "./app-components/Footer";
 import Login from "./components/Login";
 import { useState } from "react";
 

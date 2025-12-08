@@ -94,7 +94,7 @@ export default function ProductCard(props: ProductCardProps) {
         <div className="flex flex-col gap-2 pt-2">
           <div className="flex items-baseline gap-2">
             <span className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent">
-              ₹{price}
+              {price}
             </span>
           </div>
           <span className="text-sm text-gray-600 font-medium">per {unit}</span>
@@ -174,7 +174,7 @@ export default function ProductCard(props: ProductCardProps) {
               Total
             </p>
             <p className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent">
-              ₹{price * quantity}
+              {price * quantity}
             </p>
           </div>
         )}

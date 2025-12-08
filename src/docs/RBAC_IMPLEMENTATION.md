@@ -9,6 +9,7 @@ This document outlines the complete role-based access control system implemented
 ### 1. **Role Types and Context Extensions** (`src/hooks/useAppContext.ts`)
 
 **Added:**
+
 - `UserRole` type: `"user" | "admin" | "delivery"`
 - `userRole` state: Stores current user's role
 - `isLoadingUserRole` state: Loading indicator for role fetch
@@ -17,17 +18,24 @@ This document outlines the complete role-based access control system implemented
 - `canAccessDashboard()` helper: Validates dashboard access
 
 **Usage:**
+
 ```typescript
 const { userRole, hasRole, canAccessDashboard } = useAppContext();
 
 // Check single role
-if (hasRole("admin")) { /* admin stuff */ }
+if (hasRole("admin")) {
+  /* admin stuff */
+}
 
 // Check multiple roles
-if (hasRole(["admin", "delivery"])) { /* restricted stuff */ }
+if (hasRole(["admin", "delivery"])) {
+  /* restricted stuff */
+}
 
 // Check dashboard access
-if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
+if (canAccessDashboard("admin")) {
+  /* allow admin dashboard */
+}
 ```
 
 ---
@@ -35,10 +43,12 @@ if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
 ### 2. **Firestore Database Setup** (`src/backend/setup.ts`)
 
 **Added:**
+
 - Firestore instance export: `db`
 - New collection: `users`
 
 **Users Collection Structure:**
+
 ```
 /users/{uid}
   ├── email: string
@@ -54,12 +64,14 @@ if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
 ### 3. **Automatic Role Initialization** (`src/backend/authentication.ts`)
 
 **Added:**
+
 - `createUserRoleDocument()` function: Creates user role document in Firestore
 - Integration with `firebaseSignUp()`: Creates role doc on email/password signup
 - Integration with `firebaseSignIn()`: Verifies/creates role doc on email/password login
 - Integration with `googleSignIn()`: Verifies/creates role doc on Google OAuth
 
 **Default Behavior:**
+
 - New users automatically get `role: "user"` on first login
 - Existing users keep their assigned role
 - User documents include: email, displayName, photoURL, createdAt, status
@@ -71,12 +83,14 @@ if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
 **Purpose:** Reusable component to protect routes and UI elements
 
 **Features:**
+
 - Checks user authentication and role
 - Shows loading state while fetching role
 - Shows custom fallback content or generic error message
 - Prevents unauthorized access with back-to-home button
 
 **Usage:**
+
 ```tsx
 <RoleGuard requiredRole="admin">
   <AdminDashboard />
@@ -88,7 +102,7 @@ if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
 </RoleGuard>
 
 // With custom fallback
-<RoleGuard 
+<RoleGuard
   requiredRole="admin"
   fallback={<UnauthorizedView />}
 >
@@ -101,10 +115,12 @@ if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
 ### 5. **Role-Based Menu Visibility** (`src/components/Header.tsx`)
 
 **Updated:**
+
 - Dashboard menu items now conditionally render based on user role
 - Only relevant dashboard option displays for each user role
 
 **Menu Behavior:**
+
 - Users with `role: "user"` see: "My Dashboard"
 - Users with `role: "admin"` see: "Admin Panel"
 - Users with `role: "delivery"` see: "Delivery Dashboard"
@@ -114,11 +130,13 @@ if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
 ### 6. **Dashboard Route Protection**
 
 **Protected Pages:**
+
 - `UserDashboard.tsx` → Requires `role: "user"`
 - `AdminDashboard.tsx` → Requires `role: "admin"`
 - `DeliveryDashboard.tsx` → Requires `role: "delivery"`
 
 **Protection Method:**
+
 - Wrapped entire component with `<RoleGuard requiredRole="role">`
 - Unauthorized users see "Access Denied" message and back-to-home button
 
@@ -166,11 +184,11 @@ if (canAccessDashboard("admin")) { /* allow admin dashboard */ }
 
 Current role structure:
 
-| Role | Default | Can Access | Cannot Access |
-|------|---------|------------|---------------|
-| **user** | Yes | User Dashboard, Browse, Orders | Admin Panel, Delivery Dashboard |
-| **admin** | No | Admin Dashboard, Admin Panel | - (full system access) |
-| **delivery** | No | Delivery Dashboard | Admin Panel, User Dashboard |
+| Role         | Default | Can Access                     | Cannot Access                   |
+| ------------ | ------- | ------------------------------ | ------------------------------- |
+| **user**     | Yes     | User Dashboard, Browse, Orders | Admin Panel, Delivery Dashboard |
+| **admin**    | No      | Admin Dashboard, Admin Panel   | - (full system access)          |
+| **delivery** | No      | Delivery Dashboard             | Admin Panel, User Dashboard     |
 
 ---
 
@@ -183,6 +201,7 @@ Currently, role assignment is manual via Firestore. To change a user's role:
 1. Navigate to `users` collection
 2. Find the user document by their UID
 3. Change the `role` field value:
+
    - `"user"` → Standard user
    - `"admin"` → Administrator
    - `"delivery"` → Delivery personnel
@@ -208,6 +227,7 @@ async function promoteUserToAdmin(uid: string) {
 ### Test Scenarios:
 
 1. **User Role:**
+
    - Login with user account
    - Verify "My Dashboard" appears in menu
    - Verify "Admin Panel" and "Delivery Dashboard" NOT in menu
@@ -215,6 +235,7 @@ async function promoteUserToAdmin(uid: string) {
    - Try accessing `/admin-dashboard` → Should see "Access Denied"
 
 2. **Admin Role:**
+
    - Update user's role to "admin" in Firestore
    - Login or refresh
    - Verify "Admin Panel" appears in menu
@@ -235,20 +256,24 @@ async function promoteUserToAdmin(uid: string) {
 ### Recommended Next Steps:
 
 1. **Admin Panel for Role Management**
+
    - Create UI in Admin Dashboard to manage user roles
    - Allow admins to promote/demote users
    - Add audit logging for role changes
 
 2. **Role-Based Data Access**
+
    - Firestore security rules to restrict data access by role
    - Example: Delivery users only see their assigned orders
 
 3. **Additional Roles**
+
    - `"manager"` for store managers
    - `"vendor"` for product vendors
    - Implement role hierarchy
 
 4. **Multi-Role Support**
+
    - Allow users to have multiple roles
    - Example: User who is also a delivery person
    - Change role switcher in UI
@@ -261,16 +286,16 @@ async function promoteUserToAdmin(uid: string) {
 
 ## 📁 Files Modified
 
-| File | Changes |
-|------|---------|
-| `src/hooks/useAppContext.ts` | Added UserRole type, role state, fetchUserRole(), hasRole(), canAccessDashboard() |
-| `src/backend/setup.ts` | Added Firestore db export |
-| `src/backend/authentication.ts` | Added createUserRoleDocument(), integrated with all auth methods |
-| `src/components/RoleGuard.tsx` | Created new component for route protection |
-| `src/components/Header.tsx` | Added conditional rendering for dashboard menu items |
-| `src/pages/UserDashboard.tsx` | Wrapped with RoleGuard |
-| `src/pages/AdminDashboard.tsx` | Wrapped with RoleGuard |
-| `src/pages/DeliveryDashboard.tsx` | Wrapped with RoleGuard |
+| File                              | Changes                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| `src/hooks/useAppContext.ts`      | Added UserRole type, role state, fetchUserRole(), hasRole(), canAccessDashboard() |
+| `src/backend/setup.ts`            | Added Firestore db export                                                         |
+| `src/backend/authentication.ts`   | Added createUserRoleDocument(), integrated with all auth methods                  |
+| `src/components/RoleGuard.tsx`    | Created new component for route protection                                        |
+| `src/components/Header.tsx`       | Added conditional rendering for dashboard menu items                              |
+| `src/pages/UserDashboard.tsx`     | Wrapped with RoleGuard                                                            |
+| `src/pages/AdminDashboard.tsx`    | Wrapped with RoleGuard                                                            |
+| `src/pages/DeliveryDashboard.tsx` | Wrapped with RoleGuard                                                            |
 
 ---
 
@@ -283,7 +308,7 @@ async function promoteUserToAdmin(uid: string) {
 ✅ Loading states during role fetch  
 ✅ Unauthorized access prevention with friendly error messages  
 ✅ Reusable RoleGuard component for future use  
-✅ Helper functions for role checking (hasRole, canAccessDashboard)  
+✅ Helper functions for role checking (hasRole, canAccessDashboard)
 
 ---
 
@@ -296,7 +321,7 @@ import { useAppContext } from "../hooks/useAppContext";
 
 export function MyComponent() {
   const { userRole, hasRole } = useAppContext();
-  
+
   return (
     <div>
       {hasRole("admin") && <AdminFeature />}
@@ -315,7 +340,7 @@ import AdminPage from "./pages/AdminPage";
 
 <RoleGuard requiredRole="admin">
   <AdminPage />
-</RoleGuard>
+</RoleGuard>;
 ```
 
 ### Update User Role (Admin Only):

@@ -1,4 +1,5 @@
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 interface FooterProps {
   onNavigate?: (page: string) => void;
@@ -18,172 +19,190 @@ export default function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="w-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white mt-12 border-t border-orange-400/20">
-      <div className="max-w-[1200px] mx-auto px-4 py-12">
+    <footer className="w-full bg-gradient-to-b from-slate-900 via-slate-850 to-slate-950 text-slate-300 mt-20 border-t border-orange-500/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          {/* About Section */}
-          <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          {/* Brand Section */}
+          <div className="space-y-4">
             <h3 className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-300 bg-clip-text text-transparent">
-              Revealian
+              REVEALIAN
             </h3>
-            <p className="text-gray-300 text-sm leading-relaxed">
-              Fresh fruit delivered in minutes. Your local market brought to
-              your door by trusted delivery folks.
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Fresh products from local markets delivered to your doorstep. No
+              markups, no middlemen.
             </p>
-            <p className="text-xs text-gray-400">
-              Supporting local fruit markets, one delivery at a time.
+            <p className="text-xs text-slate-500">
+              Supporting local businesses, one delivery at a time.
             </p>
+            {/* Social Icons */}
+            <div className="flex gap-4 pt-2">
+              <a
+                href="#"
+                className="text-slate-400 hover:text-orange-400 transition-all duration-300 transform hover:scale-110"
+              >
+                <FaFacebook className="text-xl" />
+              </a>
+              <a
+                href="#"
+                className="text-slate-400 hover:text-orange-400 transition-all duration-300 transform hover:scale-110"
+              >
+                <FaTwitter className="text-xl" />
+              </a>
+              <a
+                href="#"
+                className="text-slate-400 hover:text-orange-400 transition-all duration-300 transform hover:scale-110"
+              >
+                <FaInstagram className="text-xl" />
+              </a>
+              <a
+                href="#"
+                className="text-slate-400 hover:text-orange-400 transition-all duration-300 transform hover:scale-110"
+              >
+                <FaLinkedin className="text-xl" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-lg font-semibold text-orange-400">
+          <div className="space-y-4">
+            <h4 className="text-sm font-semibold text-orange-300 uppercase tracking-wider">
               Quick Links
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               <li>
-                <a
-                  href="/"
-                  onClick={(e) => handleLinkClick(e, "home")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                <Link
+                  to="/"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/browse"
-                  onClick={(e) => handleLinkClick(e, "browse")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                <Link
+                  to="/browse"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
-                  Browse Fruits
-                </a>
+                  Browse Products
+                </Link>
               </li>
               <li>
-                <a
-                  href="/track-order"
-                  onClick={(e) => handleLinkClick(e, "track-order")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                <Link
+                  to="/track-order"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
                   Track Order
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/contact"
-                  onClick={(e) => handleLinkClick(e, "contact")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                <Link
+                  to="/contact"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
                   Contact Us
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Support */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-lg font-semibold text-orange-400">Support</h4>
-            <ul className="space-y-2">
+          <div className="space-y-4">
+            <h4 className="text-sm font-semibold text-orange-300 uppercase tracking-wider">
+              Support
+            </h4>
+            <ul className="space-y-3">
               <li>
-                <a
-                  href="/delivery-info"
-                  onClick={(e) => handleLinkClick(e, "delivery-info")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                <Link
+                  to="/delivery-info"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
                   Delivery Info
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/refund-policy"
-                  onClick={(e) => handleLinkClick(e, "refund-policy")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                <Link
+                  to="/refund"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
                   Refund Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/help-faq"
-                  onClick={(e) => handleLinkClick(e, "help-faq")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                <Link
+                  to="/faq"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
                   Help & FAQ
-                </a>
+                </Link>
               </li>
               <li>
                 <a
-                  href="/privacy-policy"
-                  onClick={(e) => handleLinkClick(e, "privacy-policy")}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                  href="mailto:support@revealian.com"
+                  className="text-slate-400 hover:text-orange-400 transition-colors text-sm"
                 >
-                  Privacy Policy
+                  Email Support
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Social Media */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-lg font-semibold text-orange-400">Follow Us</h4>
-            <div className="flex gap-4">
-              <a
-                href="#facebook"
-                className="text-gray-300 hover:text-orange-400 transition-colors transform hover:scale-125 duration-300"
+          {/* Newsletter */}
+          <div className="space-y-4">
+            <h4 className="text-sm font-semibold text-orange-300 uppercase tracking-wider">
+              Stay Connected
+            </h4>
+            <p className="text-slate-400 text-sm">
+              Get updates on products and offers.
+            </p>
+            <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
+              <input
+                type="email"
+                placeholder="Your email"
+                className="flex-1 px-3 py-2 bg-slate-800/50 border border-orange-500/30 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-400 focus:bg-slate-800/70 transition-all duration-300"
+              />
+              <button
+                type="submit"
+                className="px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-medium rounded-lg transition-all duration-300 text-sm whitespace-nowrap"
               >
-                <FaFacebook className="text-2xl" />
-              </a>
-              <a
-                href="#twitter"
-                className="text-gray-300 hover:text-orange-400 transition-colors transform hover:scale-125 duration-300"
-              >
-                <FaTwitter className="text-2xl" />
-              </a>
-              <a
-                href="#instagram"
-                className="text-gray-300 hover:text-orange-400 transition-colors transform hover:scale-125 duration-300"
-              >
-                <FaInstagram className="text-2xl" />
-              </a>
-              <a
-                href="#linkedin"
-                className="text-gray-300 hover:text-orange-400 transition-colors transform hover:scale-125 duration-300"
-              >
-                <FaLinkedin className="text-2xl" />
-              </a>
-            </div>
+                Join
+              </button>
+            </form>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="border-t border-gray-700 my-8"></div>
+        <div className="h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent my-8"></div>
 
         {/* Bottom Footer */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-gray-400 text-sm text-center sm:text-left">
-            &copy; {currentYear} Revealian. All rights reserved. | Delivering
-            Fresh Fruit Instantly
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+          <p className="text-center sm:text-left">
+            © {currentYear}{" "}
+            <span className="text-orange-400 font-semibold">Revealian</span>.
+            All rights reserved.
           </p>
-          <div className="flex gap-4">
-            <a
-              href="/terms-of-service"
-              onClick={(e) => handleLinkClick(e, "terms-of-service")}
-              className="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+          <div className="flex gap-6 text-sm">
+            <Link
+              to="/terms"
+              className="text-slate-400 hover:text-orange-400 transition-colors"
             >
-              Terms of Service
-            </a>
-            <span className="text-gray-600">|</span>
-            <a
-              href="/privacy-policy"
-              onClick={(e) => handleLinkClick(e, "privacy-policy")}
-              className="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+              Terms
+            </Link>
+            <Link
+              to="/privacy"
+              className="text-slate-400 hover:text-orange-400 transition-colors"
             >
-              Privacy Policy
-            </a>
+              Privacy
+            </Link>
+            <p>
+              Made with <span className="text-orange-400">♥</span> for local
+              communities
+            </p>
           </div>
         </div>
       </div>
+
+      {/* Gradient accent line */}
+      <div className="h-1 bg-gradient-to-r from-transparent via-orange-500/50 to-transparent"></div>
     </footer>
   );
 }

@@ -2,12 +2,12 @@
 
 ### 🎯 How Users Get Their Roles
 
-| Scenario | Role Assigned | When |
-|----------|---------------|------|
-| Email/Password Signup | `"user"` | On account creation |
-| Email/Password Login | Existing role (or `"user"` if new) | On login |
-| Google Sign-In | Existing role (or `"user"` if new) | On first/subsequent login |
-| Manual Update | Admin assigns role | Via Firestore Console or code |
+| Scenario              | Role Assigned                      | When                          |
+| --------------------- | ---------------------------------- | ----------------------------- |
+| Email/Password Signup | `"user"`                           | On account creation           |
+| Email/Password Login  | Existing role (or `"user"` if new) | On login                      |
+| Google Sign-In        | Existing role (or `"user"` if new) | On first/subsequent login     |
+| Manual Update         | Admin assigns role                 | Via Firestore Console or code |
 
 ---
 
@@ -32,13 +32,19 @@ const { userRole, hasRole, canAccessDashboard } = useAppContext();
 console.log(userRole); // "user", "admin", "delivery", or null
 
 // Check if user has a specific role
-if (hasRole("admin")) { /* admin only */ }
+if (hasRole("admin")) {
+  /* admin only */
+}
 
 // Check if user has any of multiple roles
-if (hasRole(["admin", "delivery"])) { /* restricted */ }
+if (hasRole(["admin", "delivery"])) {
+  /* restricted */
+}
 
 // Check if user can access a dashboard
-if (canAccessDashboard("admin")) { /* allow access */ }
+if (canAccessDashboard("admin")) {
+  /* allow access */
+}
 ```
 
 ---
@@ -68,11 +74,11 @@ import RoleGuard from "../components/RoleGuard";
 
 ### 🌐 Current Dashboard Access
 
-| Dashboard | URL | Required Role | Menu Item |
-|-----------|-----|----------------|-----------|
-| User Dashboard | `/user-dashboard` | `"user"` | My Dashboard |
-| Admin Dashboard | `/admin-dashboard` | `"admin"` | Admin Panel |
-| Delivery Dashboard | `/delivery-dashboard` | `"delivery"` | Delivery Dashboard |
+| Dashboard          | URL                   | Required Role | Menu Item          |
+| ------------------ | --------------------- | ------------- | ------------------ |
+| User Dashboard     | `/user-dashboard`     | `"user"`      | My Dashboard       |
+| Admin Dashboard    | `/admin-dashboard`    | `"admin"`     | Admin Panel        |
+| Delivery Dashboard | `/delivery-dashboard` | `"delivery"`  | Delivery Dashboard |
 
 ---
 
@@ -93,8 +99,8 @@ import { doc, updateDoc } from "firebase/firestore";
 import { db } from "./backend/setup";
 
 // Promote user to admin
-await updateDoc(doc(db, "users", userUID), { 
-  role: "admin" 
+await updateDoc(doc(db, "users", userUID), {
+  role: "admin",
 });
 ```
 
@@ -153,13 +159,13 @@ Attempting Wrong Dashboard → "Access Denied"
 
 ### ⚡ Quick Actions
 
-| Task | Code |
-|------|------|
-| Get current role | `const { userRole } = useAppContext();` |
-| Check if admin | `hasRole("admin")` |
-| Conditional render | `{hasRole("admin") && <AdminUI />}` |
-| Protect component | `<RoleGuard requiredRole="admin"><AdminPanel /></RoleGuard>` |
-| Change role in DB | `updateDoc(doc(db, "users", uid), { role: "admin" })` |
+| Task               | Code                                                         |
+| ------------------ | ------------------------------------------------------------ |
+| Get current role   | `const { userRole } = useAppContext();`                      |
+| Check if admin     | `hasRole("admin")`                                           |
+| Conditional render | `{hasRole("admin") && <AdminUI />}`                          |
+| Protect component  | `<RoleGuard requiredRole="admin"><AdminPanel /></RoleGuard>` |
+| Change role in DB  | `updateDoc(doc(db, "users", uid), { role: "admin" })`        |
 
 ---
 
@@ -195,13 +201,13 @@ Test Delivery:
 
 ### 🐛 Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| Menu shows all dashboards | User role not fetched properly - check Firestore user doc exists |
-| "Access Denied" on correct dashboard | Role mismatch - verify user role in Firestore |
-| Role changes not reflected | App might be cached - hard refresh (Ctrl+Shift+R) |
-| User doc not created | Check auth integration - verify createUserRoleDocument is called |
-| RoleGuard shows loading forever | Check network - verify Firestore connection is working |
+| Issue                                | Solution                                                         |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| Menu shows all dashboards            | User role not fetched properly - check Firestore user doc exists |
+| "Access Denied" on correct dashboard | Role mismatch - verify user role in Firestore                    |
+| Role changes not reflected           | App might be cached - hard refresh (Ctrl+Shift+R)                |
+| User doc not created                 | Check auth integration - verify createUserRoleDocument is called |
+| RoleGuard shows loading forever      | Check network - verify Firestore connection is working           |
 
 ---
 

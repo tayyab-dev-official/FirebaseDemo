@@ -131,13 +131,13 @@ export default function Post({ post, onEdit, onDelete }: PostProps) {
                 <div className="flex-1">
                   <p className="font-bold text-gray-800">{item.name}</p>
                   <p className="text-sm text-gray-600">
-                    {item.unit || "1 Unit"} - ₹{item.price.toFixed(2)}
+                    {item.unit || "1 Unit"} - {item.price}
                   </p>
                   <p className="text-sm text-gray-600">
                     Quantity: {item.quantity}
                   </p>
                   <p className="font-semibold text-gray-800">
-                    Total: ₹{(item.price * item.quantity).toFixed(2)}
+                    Total: {item.price * item.quantity}
                   </p>
                 </div>
               </div>
